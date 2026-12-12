@@ -22,7 +22,7 @@
 /* full screen, for anyone who wants it, where the browser allows it */
 {const b=Q('#mFull'),d=document.documentElement;if(b&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){b.hidden=false;const lab=()=>b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen';b.addEventListener('click',()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{b.hidden=true})});document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}}
 /* the opening pictures start loading straight away, so they are ready when you get there */
-setTimeout(()=>['babel','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),1200);
+setTimeout(()=>['earth','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),1200);
 
 /* the closing name writes itself, letter by letter, the first time you reach it */
 {const B=Q('#byline');if(B){let d=0;const split=(e,step,wait)=>{const txt=e.textContent;e.textContent='';e.setAttribute('aria-label',txt);d+=wait;[...txt].forEach(c=>{const s=el('span','wch'+(c===' '?' sp':''),c===' '?'\u00a0':c);s.setAttribute('aria-hidden','true');s.style.transitionDelay=d.toFixed(2)+'s';s.style.animationDelay=d.toFixed(2)+'s';e.append(s);d+=c===' '?step*2:step})};
@@ -35,3 +35,9 @@ setTimeout(()=>['babel','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),12
  const span=o=>{const y=parseFloat(getComputedStyle(o.p).getPropertyValue('--y')),h=parseFloat(getComputedStyle(o.p).getPropertyValue('--h2'));return[START[o.c.id]+y,START[o.c.id]+y+h]};
  b.addEventListener('click',()=>{if(!cur)return;const[,e]=span(cur);stopAuto();tween((e+.15)*U,E.quiet?.1:1.4)});
  ON.scenes.push(()=>{let f=null;for(const o of PINS){const[a,e]=span(o);if(e-a>=4&&S>a+.6&&S<e-1.2){f=o;break}}cur=f;b.classList.toggle('on',!!f)})}
+
+/* the twenty chiefs: a count of how many you have heard, and the whole list for anyone who wants it */
+{const box=Q('#chiefs .stick');if(box&&typeof CHIEFS!=='undefined'){const bar=el('div','chiefbar'),n=el('span','',''),all=el('button','','See all twenty');all.type='button';bar.append(n,all);box.append(bar);
+  const dlg=el('dialog','chiefdlg'),h=el('h3','','The twenty chiefs'),ol=el('ol'),x=el('button','','Close');x.type='button';CHIEFS.forEach(c=>{const li=el('li');li.append(el('b','',c[0]),el('i','',c[1]),el('span','',c[2]));ol.append(li)});dlg.append(h,ol,x);document.body.append(dlg);
+  const count=()=>{const k=QA('#ring button.seen').length;n.textContent=k?`Heard ${k} of 20`:'Touch the lights'};count();Q('#ring').addEventListener('click',()=>setTimeout(count,30));
+  all.addEventListener('click',()=>{dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});x.addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})}}
