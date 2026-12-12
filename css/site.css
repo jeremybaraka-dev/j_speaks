@@ -492,3 +492,4 @@ body:not(.skyon) #clouds img{opacity:0!important}body.boot .cover{background:#0a
 #skip.on{opacity:1;pointer-events:auto;translate:0 0}#skip:hover{background:#fff}
 @media(max-width:800px){#lampbar{flex-wrap:wrap;gap:8px}#lampbar #found{flex:1 1 100%}#lampbar #lightall{flex:0 0 auto;white-space:normal}}
 @media(max-width:800px){#skip{top:64px;bottom:auto;font-size:14px;padding:7px 12px 8px}}
+#before .small9{font-size:.85em;opacity:.75;margin-top:1em}

@@ -16,13 +16,13 @@
   box.append(g,d);pick(0)}}
 
 /* each passage of the opening comes up out of a soft blur, once, with a quiet note under it */
-{const T=[...document.querySelectorAll('#before .t')].filter(t=>parseFloat(t.style.getPropertyValue('--y'))<6),N=[[146.83,220,261.63],[174.61,261.63,329.63],null,[130.81,196,246.94],[110,164.81,246.94,329.63]];
+{const T=[...document.querySelectorAll('#before .t')].filter(t=>parseFloat(t.style.getPropertyValue('--y'))<6),N=[[146.83,220,261.63],[174.61,261.63,329.63],[130.81,196,246.94],null,[110,164.81,246.94,329.63]];
  if(T.length&&'IntersectionObserver'in window){T.forEach(t=>t.classList.add('soft'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,i=T.indexOf(t);t.classList.add('seen');io.unobserve(t);const n=N[i];if(n)SND.tone(n,i===4?1.6:.9,i===4?7:4.5,.04)}),{rootMargin:'-30% 0px -30% 0px'});T.forEach(t=>io.observe(t))}}
 
 /* full screen, for anyone who wants it, where the browser allows it */
 {const b=Q('#mFull'),d=document.documentElement;if(b&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){b.hidden=false;const lab=()=>b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen';b.addEventListener('click',()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{b.hidden=true})});document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}}
 /* the opening pictures start loading straight away, so they are ready when you get there */
-setTimeout(()=>['fludd','lod1','zodiac','sunrays','flam'].forEach(k=>E.tex(k)),1200);
+setTimeout(()=>['babel','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),1200);
 
 /* the closing name writes itself, letter by letter, the first time you reach it */
 {const B=Q('#byline');if(B){let d=0;const split=(e,step,wait)=>{const txt=e.textContent;e.textContent='';e.setAttribute('aria-label',txt);d+=wait;[...txt].forEach(c=>{const s=el('span','wch'+(c===' '?' sp':''),c===' '?'\u00a0':c);s.setAttribute('aria-hidden','true');s.style.transitionDelay=d.toFixed(2)+'s';s.style.animationDelay=d.toFixed(2)+'s';e.append(s);d+=c===' '?step*2:step})};
