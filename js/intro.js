@@ -23,3 +23,9 @@
 {const b=Q('#mFull'),d=document.documentElement;if(b&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){b.hidden=false;const lab=()=>b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen';b.addEventListener('click',()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{b.hidden=true})});document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}}
 /* the opening pictures start loading straight away, so they are ready when you get there */
 setTimeout(()=>['fludd','lod1','zodiac','sunrays','flam'].forEach(k=>E.tex(k)),1200);
+
+/* the closing name writes itself, letter by letter, the first time you reach it */
+{const B=Q('#byline');if(B){let d=0;const split=(e,step,wait)=>{const txt=e.textContent;e.textContent='';e.setAttribute('aria-label',txt);d+=wait;[...txt].forEach(c=>{const s=el('span','wch'+(c===' '?' sp':''),c===' '?'\u00a0':c);s.setAttribute('aria-hidden','true');s.style.transitionDelay=d.toFixed(2)+'s';s.style.animationDelay=d.toFixed(2)+'s';e.append(s);d+=c===' '?step*2:step})};
+  split(B.querySelector('.by1'),.045,0);split(B.querySelector('.by2'),.11,.35);B.style.setProperty('--done',(d+.2).toFixed(2)+'s');
+  const go=()=>{B.classList.add('write');B.querySelectorAll('.by2 .wch').forEach(c=>c.classList.add('lit'));SND.tone([196,293.66,392],.6,5,.05)};
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{rootMargin:'-25% 0px -25% 0px'});io.observe(B)}else go()}}
