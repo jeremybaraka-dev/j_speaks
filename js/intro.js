@@ -22,7 +22,7 @@
 /* full screen, for anyone who wants it, where the browser allows it */
 {const b=Q('#mFull'),d=document.documentElement;if(b&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){b.hidden=false;const lab=()=>b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen';b.addEventListener('click',()=>{const f=document.fullscreenElement||document.webkitFullscreenElement;if(f)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(d.requestFullscreen||d.webkitRequestFullscreen).call(d).catch?.(()=>{b.hidden=true})});document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab)}}
 /* the opening pictures start loading straight away, so they are ready when you get there */
-setTimeout(()=>['earth','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),1200);
+setTimeout(()=>[E.small?'earthm':'earth','witch','fall','sunrays','flam'].forEach(k=>E.tex(k)),1200);
 
 /* the closing name writes itself, letter by letter, the first time you reach it */
 {const B=Q('#byline');if(B){let d=0;const split=(e,step,wait)=>{const txt=e.textContent;e.textContent='';e.setAttribute('aria-label',txt);d+=wait;[...txt].forEach(c=>{const s=el('span','wch'+(c===' '?' sp':''),c===' '?'\u00a0':c);s.setAttribute('aria-hidden','true');s.style.transitionDelay=d.toFixed(2)+'s';s.style.animationDelay=d.toFixed(2)+'s';e.append(s);d+=c===' '?step*2:step})};

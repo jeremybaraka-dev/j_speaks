@@ -16,7 +16,7 @@ const LAY=[],L=(c,k,a,b,o)=>{const l=Object.assign({c,k,a,b,i:.7,o:0,con:1.24,br
 
 /* cover and opening */
 L('top','fly',-2,2.3,{i:0,o:.95,con:1.4,bri:-.1,cam:[[0,.52,.17,1.0],[2.3,.5,.8,1.08]],m:[[0,.5,.3,1.02],[2.3,.5,.75,1.2]]});
-L('before','earth',-.7,.6,{i:.3,o:.3,pal:['#0B0A0A','#F2E6C8'].map(hex),con:1.25,at:.68,f:[.06,.04,.03,.04],cam:[[-.7,.5,.42,.92],[.6,.5,.46,1.02]],m:[[-.7,.62,.25,1.0],[.6,.62,.5,1.05]]});L('before','witch',0.45,1.5,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.68,f:[.05,.03,.02,.03],cam:[[0.45,.5,.5,.8],[1.5,.5,.5,.86]],m:[[0.45,0.62,.25,1.0],[1.5,0.62,.5,1.05]]});L('before','fall',1.35,2.45,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.68,f:[.05,.03,.02,.03],cam:[[1.35,.5,.5,.8],[2.45,.5,.5,.86]],m:[[1.35,0.62,.25,1.0],[2.45,0.62,.5,1.05]]});L('before','sunrays',3.7,5.2,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.3,f:[.05,.03,.02,.03],cam:[[3.7,.5,.5,.8],[5.2,.5,.5,.86]],m:[[3.7,0.38,.25,1.0],[5.2,0.38,.5,1.05]]});L('before','flam',7.3,12.0,{i:1.1,o:1.2,pal:PAL.bone,f:[.05,.05,.05,.05],cam:[[7.4,.5,.5,.52],[8.6,.46,.52,.9],[10.4,.2,.5,2.5],[12.0,.12,.36,4.2]],m:[[7.4,.5,.5,.4],[8.6,.5,.5,.5],[10.4,.2,.5,1.4],[12.0,.12,.36,2.6]]});
+L('before','earth',-.7,.6,{km:'earthm',i:.3,o:.3,pal:['#0B0A0A','#F2E6C8'].map(hex),con:1.25,at:.64,f:[.06,.04,.03,.04],cam:[[-.7,.56,.5,1.0],[.6,.56,.5,1.04]],m:[[-.7,.5,.5,1.0],[.6,.5,.5,1.03]]});L('before','witch',0.45,1.5,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.68,f:[.05,.03,.02,.03],cam:[[0.45,.5,.5,.8],[1.5,.5,.5,.86]],m:[[0.45,0.62,.25,1.0],[1.5,0.62,.5,1.05]]});L('before','fall',1.35,2.45,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.68,f:[.05,.03,.02,.03],cam:[[1.35,.5,.5,.8],[2.45,.5,.5,.86]],m:[[1.35,0.62,.25,1.0],[2.45,0.62,.5,1.05]]});L('before','sunrays',3.7,5.2,{i:.3,o:.3,pal:PAL.bone,con:1.1,at:0.3,f:[.05,.03,.02,.03],cam:[[3.7,.5,.5,.8],[5.2,.5,.5,.86]],m:[[3.7,0.38,.25,1.0],[5.2,0.38,.5,1.05]]});L('before','flam',7.3,12.0,{i:1.1,o:1.2,pal:PAL.bone,f:[.05,.05,.05,.05],cam:[[7.4,.5,.5,.52],[8.6,.46,.52,.9],[10.4,.2,.5,2.5],[12.0,.12,.36,4.2]],m:[[7.4,.5,.5,.4],[8.6,.5,.5,.5],[10.4,.2,.5,1.4],[12.0,.12,.36,2.6]]});
 
 /* heaven */
 L('heaven','choir',-.75,3.1,{i:.9,pal:PAL.heaven,con:1.3,bri:.06,cam:[[-.7,.5,.1,1.0],[2.9,.5,.82,1.04]]});
@@ -119,7 +119,7 @@ function draw(S,list){E.begin();const bg=ground(S),go=[];ST.tone.on=0;ST.tone.an
   for(const l of LAY){const s=S-START[l.c];if(s<l.a-2.4||s>l.b+.7)continue;
     if(l.fn==='fall9'){go.push({l,s});if(s>l.a+.8&&s<l.a+8)from=go.length-1;continue}
     if(l.paint){if(l.need)l.need.forEach(k=>E.tex(k));if(s<l.a||s>l.b)continue;let X=l.i?ss(l.a,l.a+l.i,s):1;if(l.o)X=Math.min(X,1-ss(l.b-l.o,l.b,s));if(X<=0)continue;go.push({l,s,X});if(X>=1&&l.solid)from=go.length-1;continue}
-    const x=E.tex(l.k);if(!x||s<l.a||s>l.b)continue;let X=l.i?ss(l.a,l.a+l.i,s):1;if(l.o)X=Math.min(X,1-ss(l.b-l.o,l.b,s));X=Math.min(X,ss(0,.7,E.t-x.born)||0);if(X<=0)continue;
+    const x=E.tex(E.small&&l.km?l.km:l.k);if(!x||s<l.a||s>l.b)continue;let X=l.i?ss(l.a,l.a+l.i,s):1;if(l.o)X=Math.min(X,1-ss(l.b-l.o,l.b,s));X=Math.min(X,ss(0,.7,E.t-x.born)||0);if(X<=0)continue;
     const r=l.fn?CAM[l.fn](l,s,x):cover(l,s,x);go.push({l,s,x,X,r});
     if(X>=1&&!l.mode&&!l.f&&r[0]<=0&&r[1]<=0&&r[0]+r[2]>=E.W&&r[1]+r[3]>=E.H)from=go.length-1}
   if(from<0)E.paper(bg,1);
