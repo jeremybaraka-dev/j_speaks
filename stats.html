@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Who shared it · The World Order</title><link rel="icon" type="image/png" href="favicon-32.png">
+<style>
+body{margin:0;background:#e9dfc9;color:#1a1612;font:18px/1.45 Georgia,serif}main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+h1{font-weight:400;font-size:2.2em;color:#b8321f;margin:.2em 0}h2{font-weight:400;margin:1.6em 0 .4em}
+.box{background:#f6efe0;border:1px solid #cdbf9f;padding:16px 18px;margin:12px 0}input,button{font:inherit;padding:9px 12px;border:1px solid #9c8c6c;background:#fff}button{background:#b8321f;color:#fff;border-color:#b8321f;cursor:pointer}
+.big{display:flex;gap:28px;flex-wrap:wrap}.big div{font-size:.9em}.big b{display:block;font-size:2.4em;font-weight:400;color:#b8321f}
+table{width:100%;border-collapse:collapse;font-size:.92em}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid #d8ccb0}th{font-weight:400;opacity:.7}
+#link{word-break:break-all;margin-top:10px}.muted{opacity:.7;font-size:.9em}
+</style></head><body><main>
+<h1>Who shared it</h1>
+<p class="muted">How many people opened the site, and whose link brought them. Only someone with the key can see this page.</p>
+<div class="box"><b>Make a share link</b><br><span class="muted">Give each member their own link. Everyone who opens it is counted under that name.</span><br><br>
+<input id="name" placeholder="Member's name" maxlength="30"> <button id="mk" type="button">Make link</button><div id="link"></div></div>
+<div class="box"><b>See the numbers</b><br><input id="key" type="password" placeholder="Stats key"> <button id="go" type="button">Show</button> <span id="msg" class="muted"></span></div>
+<section id="out" hidden>
+<div class="big"><div><b id="people">0</b>people opened it</div><div><b id="views">0</b>visits in all</div><div><b id="links">0</b>share links used</div></div>
+<h2>By whose link</h2><table><thead><tr><th>Shared by</th><th>People</th><th>Visits</th></tr></thead><tbody id="by"></tbody></table>
+<h2>Latest visits</h2><table><thead><tr><th>When</th><th>Link</th><th>Where</th><th>Device</th></tr></thead><tbody id="recent"></tbody></table>
+</section>
+<script>
+const Q=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+Q('#mk').onclick=()=>{const n=Q('#name').value.replace(/[^\w \-]/g,'').trim();if(!n)return;const u=location.origin+'/?from='+encodeURIComponent(n);Q('#link').innerHTML='<a href="'+esc(u)+'">'+esc(u)+'</a> <button id="cp" type="button">Copy</button>';Q('#cp').onclick=()=>navigator.clipboard.writeText(u).then(()=>Q('#cp').textContent='Copied')};
+Q('#key').value=localStorage.getItem('wo_key')||'';
+async function load(){const k=Q('#key').value.trim();if(!k)return;localStorage.setItem('wo_key',k);Q('#msg').textContent='Loading…';
+  const r=await fetch('/api/stats?key='+encodeURIComponent(k));const d=await r.json().catch(()=>({error:'No answer'}));if(!r.ok){Q('#msg').textContent=d.error||'Could not load';return}
+  Q('#msg').textContent='';Q('#out').hidden=false;Q('#people').textContent=d.people;Q('#views').textContent=d.views;Q('#links').textContent=d.by.filter(b=>b.from!=='direct').length;
+  Q('#by').innerHTML=d.by.map(b=>'<tr><td>'+esc(b.from==='direct'?'No link (typed or pasted)':b.from)+'</td><td>'+b.people+'</td><td>'+b.visits+'</td></tr>').join('');
+  Q('#recent').innerHTML=d.recent.map(n=>'<tr><td>'+new Date(n.t).toLocaleString()+'</td><td>'+esc(n.from==='direct'?'—':n.from)+'</td><td>'+esc([n.city,n.country].filter(Boolean).join(', '))+'</td><td>'+esc(n.device)+'</td></tr>').join('')}
+Q('#go').onclick=load;if(Q('#key').value)load();setInterval(()=>{if(!Q('#out').hidden)load()},60000);
+</script></main></body></html>

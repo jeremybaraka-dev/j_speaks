@@ -81,7 +81,7 @@ let VO=null;
 let goal=null,tw=null,auto=false,ay=0,idleT=0,lastY=-1,lastDraw=0,now0=performance.now(),cur=null;
 function tween(y,d){goal=null;tw={a:scrollY,b:y,t:0,d}}
 function stopAuto(){if(VO)VO.loose();if(!auto)return;auto=false;const b=Q('#mAuto');b.setAttribute('aria-pressed','false')}
-addEventListener('wheel',e=>{if(e.ctrlKey||!Q('#menu').hidden||document.body.classList.contains('boot'))return;tw=null;stopAuto();if(!fine||E.quiet)return;e.preventDefault();const d=e.deltaY*(e.deltaMode===1?34:e.deltaMode===2?U:1);goal=cl((goal==null?scrollY:goal)+d,0,document.documentElement.scrollHeight-innerHeight)},{passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey||!Q('#menu').hidden||document.body.classList.contains('boot'))return;tw=null;stopAuto();goal=null;return;const d=e.deltaY*(e.deltaMode===1?34:e.deltaMode===2?U:1);goal=cl((goal==null?scrollY:goal)+d,0,document.documentElement.scrollHeight-innerHeight)},{passive:false});
 addEventListener('touchstart',e=>{tw=null;if(!e.target.closest('#bar'))stopAuto()},{passive:true});
 addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'&&!Q('#menu').hidden){menu(false);return}if(e.target.closest('input,button,summary')&&k!=='ArrowDown'&&k!=='ArrowUp')return;if(document.body.classList.contains('boot')||!Q('#menu').hidden)return;const st={ArrowDown:.45,ArrowUp:-.45,PageDown:.9,PageUp:-.9,' ':e.shiftKey?-.9:.9}[k];if(!st)return;e.preventDefault();stopAuto();tw=null;goal=cl((goal==null?scrollY:goal)+st*U,0,document.documentElement.scrollHeight-innerHeight)});
 

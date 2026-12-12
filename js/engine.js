@@ -105,7 +105,7 @@ E.init=function(){const gl=E.gl=cv.getContext('webgl2',{alpha:false,antialias:fa
   inst=gl.createVertexArray();gl.bindVertexArray(inst);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);const a=new Float32Array(4*1200);let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<a.length;i++)a[i]=rn();const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(1,1);
   for(const k in FS)PR[k]=prog(gl,VS,FS[k]);PR.slv=prog(gl,VP,FP);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);E.aniso=gl.getExtension('EXT_texture_filter_anisotropic');
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();E.ok=false});cv.addEventListener('webglcontextrestored',()=>location.reload());return E.ok=true};
-E.resize=function(){const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight),d=Math.min(devicePixelRatio||1,w<800?2:1.5)*(E.scale||1);E.W=w;E.H=h;E.D=d;E.small=w<800;const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}};
+E.resize=function(){const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight),d=Math.min(devicePixelRatio||1,w<800?1.35:1.3)*(E.scale||1);E.W=w;E.H=h;E.D=d;E.small=w<800;const a=Math.round(w*d),b=Math.round(h*d);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}};
 
 /* plates load as they come near and are let go when they are far */
 const TX={};

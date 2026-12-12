@@ -29,3 +29,9 @@ setTimeout(()=>['fludd','lod1','zodiac','sunrays','flam'].forEach(k=>E.tex(k)),1
   split(B.querySelector('.by1'),.045,0);split(B.querySelector('.by2'),.11,.35);B.style.setProperty('--done',(d+.2).toFixed(2)+'s');
   const go=()=>{B.classList.add('write');B.querySelectorAll('.by2 .wch').forEach(c=>c.classList.add('lit'));SND.tone([196,293.66,392],.6,5,.05)};
   if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){go();io.disconnect()}},{rootMargin:'-25% 0px -25% 0px'});io.observe(B)}else go()}}
+
+/* inside a long scene, a small button lets you move on, so nobody gets stuck */
+{const PINS=[...QA('.pin')].map(p=>({p,c:p.closest('.ch')})).filter(o=>o.c),b=el('button','',"Skip this scene ↓");b.id='skip';b.type='button';document.body.append(b);let cur=null;
+ const span=o=>{const y=parseFloat(getComputedStyle(o.p).getPropertyValue('--y')),h=parseFloat(getComputedStyle(o.p).getPropertyValue('--h2'));return[START[o.c.id]+y,START[o.c.id]+y+h]};
+ b.addEventListener('click',()=>{if(!cur)return;const[,e]=span(cur);stopAuto();tween((e+.15)*U,E.quiet?.1:1.4)});
+ ON.scenes.push(()=>{let f=null;for(const o of PINS){const[a,e]=span(o);if(e-a>=4&&S>a+.6&&S<e-1.2){f=o;break}}cur=f;b.classList.toggle('on',!!f)})}
